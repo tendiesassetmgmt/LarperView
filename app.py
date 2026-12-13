@@ -8,6 +8,9 @@ Created on Fri Dec 11 21:11:32 2026
 import streamlit
 
 from backend import request_stock_data
+from backend import get_latest_quote
+from backend import get_stock_snapshot
+
 from datetime import date, datetime, timedelta
 
 streamlit.set_page_config(
@@ -59,22 +62,8 @@ with streamlit.container(
         key = "end-date-input"
         )
         
-    streamlit.toast(active_ticker)
-    streamlit.toast(active_timeframe)
-
-# STOCK LIVE QUOTE / DAY OLHC BOX
-with streamlit.container(
-        key = "cont-olhc-data",
-        horizontal_alignment = "left",
-        border = True,
-        width = 300
-        ):
-    latest_quote = streamlit.metric(
-        label = f"{active_ticker} Latest Quote:",
-        value = str(225.21),
-        delta = 0.22,
-        delta_color = "normal",
-        )
+    #streamlit.toast(active_ticker)
+    #streamlit.toast(active_timeframe)
     
 df = request_stock_data(
     active_ticker,  
@@ -83,11 +72,38 @@ df = request_stock_data(
     end_date    
     )
 
+quote = get_latest_quote(active_ticker)
+snapshot = get_stock_snapshot(active_ticker)
+
 streamlit.dataframe(df)
+#streamlit.write(snapshot)
+#streamlit.write(quote)
 
-
-
-
+# STOCK LIVE QUOTE / DAY OLHC BOX
+with streamlit.container(
+        key = "cont-olhc-data",
+        horizontal_alignment = "left",
+        border = True,
+        width = 300
+        ):
+    streamlit.metric(
+        label = f"{active_ticker} Latest Quote:",
+        value = round((quote["ask"] + quote["bid"])/2, 2),
+        delta = f"{snapshot['percent_delta']:.2f}%",
+        delta_color = "normal",
+        format = "%,.2f",
+        border = True
+        )
+    
+    # bid & ask from quote
+    bid, ask = streamlit.columns(2)
+    bid.caption(f"Bid: ${quote['bid']: .2f}")
+    ask.caption(
+        f"Ask: ${quote['ask']: .2f}",
+        text_alignment = "right"
+        )
+    
+    
 
 
 
