@@ -42,6 +42,8 @@ def get_active_timeframe():
             return TimeFrame(time_interval, TimeFrameUnit.Hour)
         case 'D':
             return TimeFrame(time_interval, TimeFrameUnit.Day)
+        case 'W':
+            return TimeFrame(time_interval, TimeFrameUnit.Week)
     
 def get_active_start_date():
     return streamlit.session_state["start-date-input"]

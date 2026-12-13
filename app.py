@@ -38,10 +38,10 @@ with streamlit.container(
     # DROPDOWN MENU FOR TIMEFRAME SELECTION
     active_timeframe = streamlit.selectbox(
         "Timeframe",
-        ("1M", "5M", "10M", "15M", "30M", "1H", "2H", "4H", "1D","1W"),
+        ("1M", "5M", "10M", "15M", "30M", "1H", "2H", "4H", "1D", "1W"),
         key = "timeframe-input",
         width = 150,
-        index = 8 #defaults to daily chart
+        index = 9 #defaults to daily chart
         )
     # CALENDAR INPUT FOR START DATE OF DATAFRAME
     start_date = streamlit.date_input(
@@ -77,7 +77,7 @@ with streamlit.container(
         )
     
 df = request_stock_data(
-    active_ticker,
+    active_ticker,  
     active_timeframe,
     start_date,
     end_date    
